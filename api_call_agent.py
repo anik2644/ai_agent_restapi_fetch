@@ -4,6 +4,7 @@ import json
 from typing import Optional, List
 from dotenv import load_dotenv
 from langchain_groq import ChatGroq
+# from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain.agents import create_agent
 from langchain_core.tools import tool
 
@@ -216,6 +217,7 @@ llm = ChatGroq(
     api_key=os.getenv("GROQ_API_KEY")
 )
 
+
 # Create the agent using the new API
 agent = create_agent(llm, tools)
 
@@ -247,7 +249,7 @@ if __name__ == "__main__":
         # "Show me products between $100 and $500",
         # "Show me products with the 'fitness' tag",
         # "Create a new product named 'Smart Watch' with price 299.99, category 'Electronics', tags ['wearable', 'smart'], and rating 4.5",
-        "Update product with ID 2 to have a new price of 599.99 and add 'premium' tag",
+        # "Update product with ID 2 to have a new price of 599.99",
         "Delete product with ID 5",
         "What are the details of product with ID 5?",
         "Find me all affordable electronics under $300 with good ratings (4.0+)"
