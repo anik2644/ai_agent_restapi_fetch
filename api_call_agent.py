@@ -241,13 +241,13 @@ def handle_query(user_query: str):
 if __name__ == "__main__":
     # Test all the different query types
     test_queries = [
-        # "Show me all products",
-        # "What are the details of product with ID 3?",
-        "What are the details of product with ID 2?",
-        # "Show me all products in the Electronics category",
-        # "Show me products with rating 4.0 or higher",
-        # "Show me products between $100 and $500",
-        # "Show me products with the 'fitness' tag",
+        "Show me all products",
+        "What are the details of product with ID 3?",
+        # "What are the details of product with ID 2?",
+        "Show me all products in the Electronics category",
+        "Show me products with rating 4.0 or higher",
+        "Show me products between $100 and $500",
+        "Show me products with the 'fitness' tag",
         # "Create a new product named 'Smart Watch' with price 299.99, category 'Electronics', tags ['wearable', 'smart'], and rating 4.5",
         # "Update product with ID 2 to have a new price of 599.99",
         "Delete product with ID 5",
