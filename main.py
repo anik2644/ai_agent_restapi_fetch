@@ -53,14 +53,6 @@ async def create_product(product: Product):
     return product
 
 
-# Endpoint 4: Update an existing product's details
-@app.put("/products/{product_id}", response_model=Product)
-async def update_product(product_id: int, updated_product: Product):
-    for idx, product in enumerate(products_db):
-        if product["id"] == product_id:
-            products_db[idx] = updated_product.dict()
-            return updated_product
-    raise HTTPException(status_code=404, detail="Product not found")
 
 
 # Endpoint 5: Delete a product
@@ -72,3 +64,14 @@ async def delete_product(product_id: int):
             return deleted_product
     raise HTTPException(status_code=404, detail="Product not found")
 
+
+
+
+# Endpoint 4: Update an existing product's details
+@app.put("/products/{product_id}", response_model=Product)
+async def update_product(product_id: int, updated_product: Product):
+    for idx, product in enumerate(products_db):
+        if product["id"] == product_id:
+            products_db[idx] = updated_product.dict()
+            return updated_product
+    raise HTTPException(status_code=404, detail="Product not found")
